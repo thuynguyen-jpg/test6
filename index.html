@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bar-B-Q Sign Generator</title>
+    <script>
+    function makeSign() {
+        const l1 = encodeURIComponent(document.getElementById("l1").value);
+        const l2 = encodeURIComponent(document.getElementById("l2").value);
+        const l3 = encodeURIComponent(document.getElementById("l3").value);
+        const l4 = encodeURIComponent(document.getElementById("l4").value);
+
+        const url = "sign.php?l1=" + l1 + "&l2=" + l2 + "&l3=" + l3 + "&l4=" + l4 + "&t=" + Date.now();
+        document.getElementById("signPreview").src = url;
+    }
+    </script>
+</head>
+<body>
+    <h1>Bar-B-Q Sign Generator</h1>
+
+    <img id="signPreview" src="img/sign.jpg" style="max-width:600px; display:block; margin-bottom:20px;" alt="Sign Preview">
+
+    <form action="sign.php" method="post">
+        " Line 1: "
+        <input type="text" name="line1" maxlength="19" value>
+        <br>
+        " Line 2: "
+        <input type="text" name="line2" maxlength="19" value>
+        <br>
+        " Line 3: "
+        <input type="text" name="line3" maxlength="19" value>
+        <br>
+        " Line 4: "
+        <input type="text" name="line4" maxlength="19" value>
+        <br>
+        <br>
+        <input type="submit" name="go" value="Go">
+    </form>
+</body>
+</html>
